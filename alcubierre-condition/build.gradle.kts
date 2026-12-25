@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.condition"
+    namespace = "run.aam.alcubierre.condition"
 
     defaultConfig {
         consumerProguardFiles("proguard/rules.pro")
@@ -12,5 +12,5 @@ android {
 }
 
 dependencies {
-    api(projects.alcubierreBase)
+    api(projects.alcubierreCore)
 }

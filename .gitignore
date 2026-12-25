@@ -6,6 +6,7 @@ reated by https://www.toptal.com/developers/gitignore/api/androidstudio,intellij
 .gradle/
 build/
 
+# Kotlin files
 .kotlin/
 
 # Local configuration file (sdk path, etc)
@@ -205,7 +206,6 @@ gen/
 # NDK
 obj/
 
-<<<<<<< HEAD
 # IntelliJ IDEA
 /out/
 

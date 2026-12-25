@@ -1,8 +1,8 @@
-public abstract class com/github/octaone/alcubierre/screen/FragmentNameDialog : com/github/octaone/alcubierre/screen/FragmentDialog {
+public abstract class run/aam/alcubierre/screen/FragmentNameDialog : run/aam/alcubierre/screen/FragmentDialog {
 	public fun <init> (Ljava/lang/String;)V
 }
 
-public abstract class com/github/octaone/alcubierre/screen/FragmentNameScreen : com/github/octaone/alcubierre/screen/FragmentScreen {
+public abstract class run/aam/alcubierre/screen/FragmentNameScreen : run/aam/alcubierre/screen/FragmentScreen {
 	public fun <init> (Ljava/lang/String;Z)V
 	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }

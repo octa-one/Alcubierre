@@ -1,0 +1,2 @@
+-keepnames class * extends run.aam.alcubierre.screen.Screen
+-keepnames class * extends run.aam.alcubierre.screen.Dialog

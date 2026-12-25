@@ -1,3 +1,4 @@
+
 # Alcubierre: An Android Navigation library.
 
 Built to be straightforward and extensible.\
@@ -52,8 +53,8 @@ Let begin with the state:
 It can be described by the following class:
 ```Kotlin
 class RootNavState(
-    val dialogState: Queue<Dialog>,
-    val stackStates: Map<Int, Stack<Screen>>,
+    val dialogs: List<Dialog>,
+    val stacks: Map<Int, List<Screen>>,
     val currentStackId: Int
 )
 ```
@@ -104,7 +105,7 @@ So you can disable dialogs or remove all operations related to multibackstack.
 The state is observed by Render.
 Render is the entity responsible for translating the state into content visible to the user.
 There are two implementations: for fragment navigation and for Compose.
-You can learn more about implementation details by checking KDocs. 
+You can learn more about implementation details by checking KDocs.
 
 ### Actions
 User can generate actions from the UI.
@@ -130,7 +131,7 @@ class SelectStackReducer : NavReducer<RootNavState>() {
     }
 }
 ```
-The `com.github.octaone.alcubierre:alcubierre` module contains a standard set of Actions and Reducers for them.
+The `run.aam.alcubierre:alcubierre` module contains a standard set of Actions and Reducers for them.
 
 ## Entry point
 The entry point is the interface to interact with the navigation library from your code.
@@ -156,4 +157,8 @@ An example can be found in the `sample-fragment` module.
 
 ## Type safety notice
 All the previous examples miss the fact that library classes are typed with two types `out S : Screen` and `out D : Dialog`.
-But with a little bit of unsafe casts, the base actions and reducers have been made implementation independent. So you can use the same reducers for Fragment and Compose screens. 
+But with a little bit of unsafe casts, the base actions and reducers have been made implementation independent. So you can use the same reducers for Fragment and Compose screens.
+
+## License
+
+Copyright 2022-2026 Alcubierre Contributors. Licensed under the Apache License 2.0, see [LICENSE.md](LICENSE.md).

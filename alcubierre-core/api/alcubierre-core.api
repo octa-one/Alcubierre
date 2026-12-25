@@ -1,0 +1,180 @@
+public abstract interface class run/aam/alcubierre/NavDrive {
+	public abstract fun dispatch (Lrun/aam/alcubierre/action/NavAction;)V
+	public abstract fun getState ()Lrun/aam/alcubierre/state/RootNavState;
+}
+
+public abstract interface class run/aam/alcubierre/NavDriveOwner : run/aam/alcubierre/NavDrive {
+	public abstract fun getStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun initialize (Lrun/aam/alcubierre/reduce/NavReducer;Lrun/aam/alcubierre/state/RootNavState;Ljava/util/Map;)V
+	public static synthetic fun initialize$default (Lrun/aam/alcubierre/NavDriveOwner;Lrun/aam/alcubierre/reduce/NavReducer;Lrun/aam/alcubierre/state/RootNavState;Ljava/util/Map;ILjava/lang/Object;)V
+	public abstract fun requestDismissDialog ()V
+	public abstract fun restoreState (Landroid/os/Bundle;)V
+	public abstract fun saveState (Landroid/os/Bundle;)V
+}
+
+public final class run/aam/alcubierre/NavDriveOwner$DefaultImpls {
+	public static synthetic fun initialize$default (Lrun/aam/alcubierre/NavDriveOwner;Lrun/aam/alcubierre/reduce/NavReducer;Lrun/aam/alcubierre/state/RootNavState;Ljava/util/Map;ILjava/lang/Object;)V
+}
+
+public abstract interface class run/aam/alcubierre/action/NavAction {
+}
+
+public final class run/aam/alcubierre/action/NavActionRecorder : run/aam/alcubierre/NavDrive {
+	public fun <init> (Lrun/aam/alcubierre/state/RootNavState;)V
+	public fun dispatch (Lrun/aam/alcubierre/action/NavAction;)V
+	public final fun getActions ()Ljava/util/List;
+	public fun getState ()Lrun/aam/alcubierre/state/RootNavState;
+}
+
+public abstract interface annotation class run/aam/alcubierre/annotation/AlcubierreInternalApi : java/lang/annotation/Annotation {
+}
+
+public final class run/aam/alcubierre/owner/AlcubierreNavDriveOwner : run/aam/alcubierre/NavDriveOwner {
+	public fun <init> ()V
+	public fun dispatch (Lrun/aam/alcubierre/action/NavAction;)V
+	public fun getState ()Lrun/aam/alcubierre/state/RootNavState;
+	public fun getStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun initialize (Lrun/aam/alcubierre/reduce/NavReducer;Lrun/aam/alcubierre/state/RootNavState;Ljava/util/Map;)V
+	public fun requestDismissDialog ()V
+	public fun restoreState (Landroid/os/Bundle;)V
+	public fun saveState (Landroid/os/Bundle;)V
+}
+
+public abstract class run/aam/alcubierre/reduce/LinkedNavReducer : run/aam/alcubierre/reduce/NavReducer {
+	public field head Lrun/aam/alcubierre/reduce/NavReducer;
+	public field next Lrun/aam/alcubierre/reduce/NavReducer;
+	public fun <init> ()V
+	public final fun getHead ()Lrun/aam/alcubierre/reduce/NavReducer;
+	public final fun getNext ()Lrun/aam/alcubierre/reduce/NavReducer;
+}
+
+public abstract interface class run/aam/alcubierre/reduce/NavReducer {
+	public abstract fun reduce (Ljava/lang/Object;Lrun/aam/alcubierre/action/NavAction;)Ljava/lang/Object;
+}
+
+public final class run/aam/alcubierre/reduce/builder/ReducerLinkedListBuilder {
+	public fun <init> ()V
+	public final fun add (Lrun/aam/alcubierre/reduce/LinkedNavReducer;)V
+	public final fun build ()Lrun/aam/alcubierre/reduce/LinkedNavReducer;
+}
+
+public final class run/aam/alcubierre/reduce/builder/ReducerLinkedListsKt {
+	public static final fun buildReducerLinkedList (Lkotlin/jvm/functions/Function1;)Lrun/aam/alcubierre/reduce/NavReducer;
+	public static final fun reducerLinkedListOf ([Lrun/aam/alcubierre/reduce/LinkedNavReducer;)Lrun/aam/alcubierre/reduce/NavReducer;
+}
+
+public abstract class run/aam/alcubierre/screen/Dialog : android/os/Parcelable, java/lang/Comparable, run/aam/alcubierre/screen/extra/ExtrasContainer {
+	public fun <init> ()V
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lrun/aam/alcubierre/screen/Dialog;)I
+	public final fun getDialogId ()Ljava/lang/String;
+	public abstract fun getPriority ()I
+	public final fun isShowing ()Z
+}
+
+public abstract class run/aam/alcubierre/screen/Screen : android/os/Parcelable, run/aam/alcubierre/screen/extra/ExtrasContainer {
+	public fun <init> ()V
+	public final fun getScreenId ()Ljava/lang/String;
+}
+
+public abstract interface class run/aam/alcubierre/screen/extra/ExtrasContainer {
+	public abstract fun getExtras ()Lrun/aam/alcubierre/screen/extra/ParcelableExtras;
+	public abstract fun hasExtras ()Z
+}
+
+public final class run/aam/alcubierre/screen/extra/LazyExtrasContainer : run/aam/alcubierre/screen/extra/ExtrasContainer {
+	public fun <init> ()V
+	public fun getExtras ()Lrun/aam/alcubierre/screen/extra/ParcelableExtras;
+	public fun hasExtras ()Z
+}
+
+public abstract interface class run/aam/alcubierre/screen/extra/ParcelableExtras {
+	public abstract fun containsKey (Ljava/lang/String;)Z
+	public abstract fun getBoolean (Ljava/lang/String;)Z
+	public abstract fun getInt (Ljava/lang/String;)I
+	public abstract fun getParcelable (Ljava/lang/String;Ljava/lang/Class;)Landroid/os/Parcelable;
+	public abstract fun getSerializable (Ljava/lang/String;Ljava/lang/Class;)Ljava/io/Serializable;
+	public abstract fun getString (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun putBoolean (Ljava/lang/String;Z)V
+	public abstract fun putInt (Ljava/lang/String;I)V
+	public abstract fun putParcelable (Ljava/lang/String;Landroid/os/Parcelable;)V
+	public abstract fun putSerializable (Ljava/lang/String;Ljava/io/Serializable;)V
+	public abstract fun putString (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun remove (Ljava/lang/String;)V
+	public abstract fun restore (Landroid/os/Bundle;)V
+	public abstract fun save ()Landroid/os/Bundle;
+}
+
+public final class run/aam/alcubierre/screen/parcel/DialogParceler : kotlinx/parcelize/Parceler {
+	public static final field INSTANCE Lrun/aam/alcubierre/screen/parcel/DialogParceler;
+	public synthetic fun create (Landroid/os/Parcel;)Ljava/lang/Object;
+	public fun create (Landroid/os/Parcel;)Lrun/aam/alcubierre/screen/Dialog;
+	public synthetic fun newArray (I)[Ljava/lang/Object;
+	public fun newArray (I)[Lrun/aam/alcubierre/screen/Dialog;
+	public synthetic fun write (Ljava/lang/Object;Landroid/os/Parcel;I)V
+	public fun write (Lrun/aam/alcubierre/screen/Dialog;Landroid/os/Parcel;I)V
+}
+
+public final class run/aam/alcubierre/screen/parcel/ScreenParceler : kotlinx/parcelize/Parceler {
+	public static final field INSTANCE Lrun/aam/alcubierre/screen/parcel/ScreenParceler;
+	public synthetic fun create (Landroid/os/Parcel;)Ljava/lang/Object;
+	public fun create (Landroid/os/Parcel;)Lrun/aam/alcubierre/screen/Screen;
+	public synthetic fun newArray (I)[Ljava/lang/Object;
+	public fun newArray (I)[Lrun/aam/alcubierre/screen/Screen;
+	public synthetic fun write (Ljava/lang/Object;Landroid/os/Parcel;I)V
+	public fun write (Lrun/aam/alcubierre/screen/Screen;Landroid/os/Parcel;I)V
+}
+
+public final class run/aam/alcubierre/state/RootNavState : android/os/Parcelable {
+	public static final field CREATOR Landroid/os/Parcelable$Creator;
+	public static final field Companion Lrun/aam/alcubierre/state/RootNavState$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/Map;I)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()I
+	public final fun copy (Ljava/util/List;Ljava/util/Map;I)Lrun/aam/alcubierre/state/RootNavState;
+	public static synthetic fun copy$default (Lrun/aam/alcubierre/state/RootNavState;Ljava/util/List;Ljava/util/Map;IILjava/lang/Object;)Lrun/aam/alcubierre/state/RootNavState;
+	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentDialog ()Lrun/aam/alcubierre/screen/Dialog;
+	public final fun getCurrentScreen ()Lrun/aam/alcubierre/screen/Screen;
+	public final fun getCurrentStack ()Ljava/util/List;
+	public final fun getCurrentStackId ()I
+	public final fun getDialogs ()Ljava/util/List;
+	public final fun getStacks ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun writeToParcel (Landroid/os/Parcel;I)V
+}
+
+public final class run/aam/alcubierre/state/RootNavState$Companion {
+	public final fun getEMPTY ()Lrun/aam/alcubierre/state/RootNavState;
+}
+
+public final class run/aam/alcubierre/state/RootStateBuilder {
+	public fun <init> ()V
+	public final fun build ()Lrun/aam/alcubierre/state/RootNavState;
+	public final fun selectStack (I)V
+	public final fun stack (ILjava/util/List;)V
+	public final fun stack (ILkotlin/jvm/functions/Function1;)V
+}
+
+public final class run/aam/alcubierre/state/StackStateBuilder {
+	public fun <init> ()V
+	public final fun build ()Ljava/util/List;
+	public final fun screen (Lrun/aam/alcubierre/screen/Screen;)V
+}
+
+public final class run/aam/alcubierre/state/StateBuilderKt {
+	public static final field SINGLE_STACK_ID I
+	public static final fun rootState (Lkotlin/jvm/functions/Function1;)Lrun/aam/alcubierre/state/RootNavState;
+	public static final fun singleStackRootState (ILkotlin/jvm/functions/Function1;)Lrun/aam/alcubierre/state/RootNavState;
+	public static synthetic fun singleStackRootState$default (ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lrun/aam/alcubierre/state/RootNavState;
+}
+
+public final class run/aam/alcubierre/util/ClassReference$Companion {
+	public final fun forClass (Ljava/lang/Class;)Lrun/aam/alcubierre/util/ClassReference;
+	public final fun forClass (Lkotlin/reflect/KClass;)Lrun/aam/alcubierre/util/ClassReference;
+	public final fun forName (Ljava/lang/String;)Lrun/aam/alcubierre/util/ClassReference;
+}
+

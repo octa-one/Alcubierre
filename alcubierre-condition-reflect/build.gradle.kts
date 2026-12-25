@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.condition.reflect"
+    namespace = "run.aam.alcubierre.condition.reflect"
 }
 
 dependencies {
-    api(projects.alcubierreBase)
+    api(projects.alcubierreCore)
     api(projects.alcubierreCondition)
 }

@@ -2,11 +2,10 @@ plugins {
     alias(libs.plugins.buildlogic.android.app)
     id(libs.plugins.ksp.get().pluginId)
     id(libs.plugins.kotlin.parcelize.get().pluginId)
-    id(libs.plugins.colonist.get().pluginId)
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.sample"
+    namespace = "run.aam.alcubierre.sample"
 }
 
 ksp {

@@ -2,12 +2,12 @@ plugins {
     alias(libs.plugins.buildlogic.android.app)
     alias(libs.plugins.buildlogic.compose)
     id(libs.plugins.kotlin.parcelize.get().pluginId)
-    alias(libs.plugins.kotlin.ksp)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.sample"
+    namespace = "run.aam.alcubierre.sample"
 }
 
 dependencies {
@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.alcubierreRenderCompose)
     implementation(projects.alcubierreRenderComposeScreenReflect)
     implementation(projects.alcubierreHiltviewmodel)
+    implementation(projects.alcubierreCondition)
 
     implementation(libs.bundles.compose)
     implementation(libs.kotlin.coroutines.android)

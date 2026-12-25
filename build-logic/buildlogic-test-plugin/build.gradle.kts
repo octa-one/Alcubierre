@@ -8,11 +8,15 @@ gradlePlugin {
     plugins {
         register("AndroidTestBuildLogic") {
             id = "buildlogic.android-test"
-            implementationClass = "com.github.octaone.alcubierre.buildlogic.AndroidTestBuildLogicPlugin"
+            implementationClass = "run.aam.alcubierre.buildlogic.AndroidTestBuildLogicPlugin"
+        }
+        register("RobolectricTestBuildLogic") {
+            id = "buildlogic.robolectric-test"
+            implementationClass = "run.aam.alcubierre.buildlogic.RobolectricTestBuildLogicPlugin"
         }
         register("KotlinTestBuildLogic") {
             id = "buildlogic.kotlin-test"
-            implementationClass = "com.github.octaone.alcubierre.buildlogic.KotlinTestBuildLogicPlugin"
+            implementationClass = "run.aam.alcubierre.buildlogic.KotlinTestBuildLogicPlugin"
         }
     }
 }

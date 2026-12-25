@@ -1,14 +1,14 @@
-public final class com/github/octaone/alcubierre/FindNavDriveKt {
-	public static final fun findNavDrive (Landroid/view/View;)Lcom/github/octaone/alcubierre/NavDrive;
-	public static final fun findNavDrive (Landroidx/fragment/app/Fragment;)Lcom/github/octaone/alcubierre/NavDrive;
+public final class run/aam/alcubierre/FindNavDriveKt {
+	public static final fun findNavDrive (Landroid/view/View;)Lrun/aam/alcubierre/NavDrive;
+	public static final fun findNavDrive (Landroidx/fragment/app/Fragment;)Lrun/aam/alcubierre/NavDrive;
 }
 
-public final class com/github/octaone/alcubierre/host/AlcubierreNavDriveFragment : androidx/fragment/app/Fragment, com/github/octaone/alcubierre/NavDriveOwner {
+public final class run/aam/alcubierre/host/AlcubierreNavDriveFragment : androidx/fragment/app/Fragment, run/aam/alcubierre/NavDriveOwner {
 	public fun <init> ()V
-	public fun dispatch (Lcom/github/octaone/alcubierre/action/NavAction;)V
-	public fun getState ()Lcom/github/octaone/alcubierre/state/RootNavState;
+	public fun dispatch (Lrun/aam/alcubierre/action/NavAction;)V
+	public fun getState ()Lrun/aam/alcubierre/state/RootNavState;
 	public fun getStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
-	public fun initialize (Lcom/github/octaone/alcubierre/reduce/NavReducer;Lcom/github/octaone/alcubierre/state/RootNavState;Ljava/util/Map;)V
+	public fun initialize (Lrun/aam/alcubierre/reduce/NavReducer;Lrun/aam/alcubierre/state/RootNavState;Ljava/util/Map;)V
 	public fun onAttach (Landroid/content/Context;)V
 	public fun onCreate (Landroid/os/Bundle;)V
 	public fun onCreateView (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
@@ -16,5 +16,14 @@ public final class com/github/octaone/alcubierre/host/AlcubierreNavDriveFragment
 	public fun requestDismissDialog ()V
 	public fun restoreState (Landroid/os/Bundle;)V
 	public fun saveState (Landroid/os/Bundle;)V
+}
+
+public abstract interface class run/aam/alcubierre/host/BackPredicate {
+	public static final field Companion Lrun/aam/alcubierre/host/BackPredicate$Companion;
+	public abstract fun canGoBack (Lrun/aam/alcubierre/state/RootNavState;)Z
+}
+
+public final class run/aam/alcubierre/host/BackPredicate$Companion {
+	public final fun getDEFAULT ()Lrun/aam/alcubierre/host/BackPredicate;
 }
 

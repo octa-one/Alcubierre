@@ -6,12 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.deeplink.processor.test"
+    namespace = "run.aam.alcubierre.deeplink.processor.test"
 }
 
 ksp {
     arg("alcubierre.registryBaseName", project.path)
-    arg("alcubierre.allowedTypes", "com.github.octaone.alcubierre.deeplink.test.TestScreen")
+    arg(
+        "alcubierre.allowedTypes",
+        "run.aam.alcubierre.deeplink.test.TestScreen;run.aam.alcubierre.deeplink.test.OtherTestTarget"
+    )
 }
 
 dependencies {
