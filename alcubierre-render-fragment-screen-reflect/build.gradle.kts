@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.fragment.screen.reflect"
+    namespace = "run.aam.alcubierre.fragment.screen.reflect"
 }
 
 dependencies {
-    api(projects.alcubierreBase)
+    api(projects.alcubierreCore)
     api(projects.alcubierreRenderFragment)
 
     implementation(libs.androidx.fragment)

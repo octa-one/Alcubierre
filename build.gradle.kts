@@ -9,14 +9,13 @@ plugins {
     alias(libs.plugins.vk.recompose.checker) apply false
     alias(libs.plugins.binary.validator) apply false
     alias(libs.plugins.hilt) apply false
+    alias(libs.plugins.publish) apply false
 }
 
 buildscript {
     repositories {
+        gradlePluginPortal()
+        google()
         mavenCentral()
-    }
-
-    dependencies {
-        classpath(libs.gradle.colonist)
     }
 }

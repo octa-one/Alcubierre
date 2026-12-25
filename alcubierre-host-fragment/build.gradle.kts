@@ -4,11 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.fragment.host"
+    namespace = "run.aam.alcubierre.fragment.host"
 }
 
 dependencies {
-    api(projects.alcubierreBase)
     api(projects.alcubierre)
     api(projects.alcubierreRenderFragment)
 

@@ -1,48 +1,43 @@
-public abstract class com/github/octaone/alcubierre/condition/ConditionalTarget : com/github/octaone/alcubierre/screen/extra/ExtrasContainer {
+public abstract class run/aam/alcubierre/condition/ConditionalTarget : run/aam/alcubierre/screen/extra/ExtrasContainer {
 	public fun <init> (Lkotlin/reflect/KClass;)V
-	public final fun getConditionClass ()Ljava/lang/Class;
-	public final fun getConditionName ()Ljava/lang/String;
-	public fun getExtras ()Lcom/github/octaone/alcubierre/screen/extra/ParcelableExtras;
+	public final fun getCondition ()Lrun/aam/alcubierre/util/ClassReference;
+	public fun getExtras ()Lrun/aam/alcubierre/screen/extra/ParcelableExtras;
 	public fun hasExtras ()Z
 }
 
-public class com/github/octaone/alcubierre/condition/DefaultNavConditionFactory : com/github/octaone/alcubierre/condition/NavConditionFactory {
+public class run/aam/alcubierre/condition/DefaultNavConditionFactory : run/aam/alcubierre/condition/NavConditionFactory {
 	public fun <init> (Ljava/lang/ClassLoader;)V
-	public fun create (Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)Lcom/github/octaone/alcubierre/condition/NavCondition;
-	protected fun createClass (Ljava/lang/ClassLoader;Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)Ljava/lang/Class;
-	protected fun createInstance (Ljava/lang/Class;)Lcom/github/octaone/alcubierre/condition/NavCondition;
+	public fun create (Lrun/aam/alcubierre/condition/ConditionalTarget;)Lrun/aam/alcubierre/condition/NavCondition;
+	protected fun createInstance (Ljava/lang/Class;)Lrun/aam/alcubierre/condition/NavCondition;
 	protected final fun getClassLoader ()Ljava/lang/ClassLoader;
 }
 
-public abstract interface class com/github/octaone/alcubierre/condition/NavCondition {
-	public abstract fun resolve (Lcom/github/octaone/alcubierre/condition/ConditionalTarget;Lcom/github/octaone/alcubierre/state/RootNavState;)Lcom/github/octaone/alcubierre/action/NavAction;
+public abstract interface class run/aam/alcubierre/condition/NavCondition {
+	public abstract fun resolve (Lrun/aam/alcubierre/NavDrive;Lrun/aam/alcubierre/condition/ConditionalTarget;)V
 }
 
-public abstract interface class com/github/octaone/alcubierre/condition/NavConditionFactory {
-	public abstract fun create (Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)Lcom/github/octaone/alcubierre/condition/NavCondition;
+public abstract interface class run/aam/alcubierre/condition/NavConditionFactory {
+	public abstract fun create (Lrun/aam/alcubierre/condition/ConditionalTarget;)Lrun/aam/alcubierre/condition/NavCondition;
 }
 
-public final class com/github/octaone/alcubierre/condition/action/ResolveCondition : com/github/octaone/alcubierre/action/NavAction {
-	public fun <init> (Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)V
-	public final fun component1 ()Lcom/github/octaone/alcubierre/condition/ConditionalTarget;
-	public final fun copy (Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)Lcom/github/octaone/alcubierre/condition/action/ResolveCondition;
-	public static synthetic fun copy$default (Lcom/github/octaone/alcubierre/condition/action/ResolveCondition;Lcom/github/octaone/alcubierre/condition/ConditionalTarget;ILjava/lang/Object;)Lcom/github/octaone/alcubierre/condition/action/ResolveCondition;
+public final class run/aam/alcubierre/condition/action/ResolveCondition : run/aam/alcubierre/action/NavAction {
+	public fun <init> (Lrun/aam/alcubierre/condition/ConditionalTarget;)V
+	public final fun component1 ()Lrun/aam/alcubierre/condition/ConditionalTarget;
+	public final fun copy (Lrun/aam/alcubierre/condition/ConditionalTarget;)Lrun/aam/alcubierre/condition/action/ResolveCondition;
+	public static synthetic fun copy$default (Lrun/aam/alcubierre/condition/action/ResolveCondition;Lrun/aam/alcubierre/condition/ConditionalTarget;ILjava/lang/Object;)Lrun/aam/alcubierre/condition/action/ResolveCondition;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getConditionalTarget ()Lcom/github/octaone/alcubierre/condition/ConditionalTarget;
+	public final fun getConditionalTarget ()Lrun/aam/alcubierre/condition/ConditionalTarget;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/github/octaone/alcubierre/condition/action/ResolveConditionKt {
-	public static final fun resolveCondition (Lcom/github/octaone/alcubierre/NavDrive;Lcom/github/octaone/alcubierre/condition/ConditionalTarget;)V
+public final class run/aam/alcubierre/condition/action/ResolveConditionKt {
+	public static final fun resolveCondition (Lrun/aam/alcubierre/NavDrive;Lrun/aam/alcubierre/condition/ConditionalTarget;)V
 }
 
-public abstract interface annotation class com/github/octaone/alcubierre/condition/annotation/AlcubierreConditionalNameConstructor : java/lang/annotation/Annotation {
-}
-
-public final class com/github/octaone/alcubierre/condition/reducer/ConditionReducer : com/github/octaone/alcubierre/reduce/LinkedNavReducer {
-	public fun <init> (Lcom/github/octaone/alcubierre/condition/NavConditionFactory;)V
-	public fun reduce (Lcom/github/octaone/alcubierre/state/RootNavState;Lcom/github/octaone/alcubierre/action/NavAction;)Lcom/github/octaone/alcubierre/state/RootNavState;
-	public synthetic fun reduce (Ljava/lang/Object;Lcom/github/octaone/alcubierre/action/NavAction;)Ljava/lang/Object;
+public final class run/aam/alcubierre/condition/reducer/ConditionReducer : run/aam/alcubierre/reduce/LinkedNavReducer {
+	public fun <init> (Lrun/aam/alcubierre/condition/NavConditionFactory;)V
+	public synthetic fun reduce (Ljava/lang/Object;Lrun/aam/alcubierre/action/NavAction;)Ljava/lang/Object;
+	public fun reduce (Lrun/aam/alcubierre/state/RootNavState;Lrun/aam/alcubierre/action/NavAction;)Lrun/aam/alcubierre/state/RootNavState;
 }
 

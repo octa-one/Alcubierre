@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre.compose.screen.reflect"
+    namespace = "run.aam.alcubierre.compose.screen.reflect"
 
     defaultConfig {
         consumerProguardFiles("proguard/rules.pro")
@@ -13,7 +13,7 @@ android {
 }
 
 dependencies {
-    api(projects.alcubierreBase)
+    api(projects.alcubierreCore)
     api(projects.alcubierreRenderCompose)
 
     implementation(libs.androidx.lifecycle.common)

@@ -2,14 +2,13 @@ plugins {
     alias(libs.plugins.buildlogic.android.library)
     id(libs.plugins.kotlin.parcelize.get().pluginId)
     alias(libs.plugins.buildlogic.publish)
+    alias(libs.plugins.buildlogic.android.test)
 }
 
 android {
-    namespace = "com.github.octaone.alcubierre"
+    namespace = "run.aam.alcubierre"
 }
 
 dependencies {
-    api(projects.alcubierreBase)
-
-    implementation(libs.kotlin.coroutines)
+    api(projects.alcubierreCore)
 }
